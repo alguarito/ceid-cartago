@@ -80,6 +80,9 @@
 .s-head > p, .s-ilustrada > div > p { margin-top: 20px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--ink-2); max-width: 680px; }
 .s-meta { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .s-meta a.pill { text-decoration: none; }
+/* La píldora del art. 52 se parte en líneas, como la de la portada: con los literales de El CEID
+   no cabía en el celular y se salía de la pantalla (26-11-2026) */
+.s-meta .pill-verde { max-width: 100%; height: auto; min-height: 30px; padding: 6px 14px; white-space: normal; line-height: 1.4; }
 .s-estatuto { font-size: 15px; font-weight: 600; margin-left: 6px; }
 
 .s-ilustrada { max-width: none; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
@@ -88,6 +91,10 @@
 .s-pintura img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 @media (max-width: 760px) {
   .s-ilustrada { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  /* En el celular, la pintura de la cabecera quedaba justo encima de la de la primera tarjeta:
+     dos pinturas seguidas, a veces la misma. Si debajo viene una tarjeta con pintura, la cabecera no la lleva (26-11-2026) */
+  .s-ilustrada:has(+ .subs) .s-pintura,
+  .s-ilustrada:has(+ .ct-lista > .ct-primera img) .s-pintura { display: none; }
 }
 
 .ct-lista { margin-top: clamp(36px, 4.4vw, 56px); display: flex; flex-direction: column; gap: var(--gap); }
